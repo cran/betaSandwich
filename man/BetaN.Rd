@@ -62,7 +62,7 @@ confint(std, level = 0.95)
 Dudgeon, P. (2017).
 Some improvements in confidence intervals
 for standardized regression coefficients.
-\emph{Psychometrika}, \emph{82}(4), 928–951.
+\emph{Psychometrika}, \emph{82}(4), 928--951.
 \doi{10.1007/s11336-017-9563-z}
 
 Pesigan, I. J. A., Sun, R. W., & Cheung, S. F. (2023).
@@ -72,11 +72,11 @@ Confidence intervals for standardized regression coefficients in R.
 \doi{10.1080/00273171.2023.2201277}
 }
 \seealso{
-Other Beta Sandwich Functions: 
-\code{\link{BetaADF}()},
-\code{\link{BetaHC}()},
-\code{\link{DiffBetaSandwich}()},
-\code{\link{RSqBetaSandwich}()}
+Other Beta Sandwich Functions:
+\code{\link[=BetaADF]{BetaADF()}},
+\code{\link[=BetaHC]{BetaHC()}},
+\code{\link[=DiffBetaSandwich]{DiffBetaSandwich()}},
+\code{\link[=RSqBetaSandwich]{RSqBetaSandwich()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
