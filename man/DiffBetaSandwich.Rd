@@ -2,7 +2,7 @@
 % Please edit documentation in R/betaSandwich-diff-beta-sandwich.R
 \name{DiffBetaSandwich}
 \alias{DiffBetaSandwich}
-\title{Estimate Differences of Standardized Slopes
+\title{Estimate Differences of Standardized Regression Coefficients
 and the Corresponding Sampling Covariance Matrix}
 \usage{
 DiffBetaSandwich(object, alpha = c(0.05, 0.01, 0.001))
@@ -16,7 +16,8 @@ the output of the \code{\link[=BetaHC]{BetaHC()}}, \code{\link[=BetaN]{BetaN()}}
 Significance level \eqn{\alpha}.}
 }
 \value{
-Returns an object of class \code{diffbetasandwich}
+Returns an object of class \code{essandwich}
+(and \code{diffbetasandwich})
 which is a list with the following elements:
 \describe{
 \item{call}{Function call.}
@@ -26,22 +27,54 @@ which is a list with the following elements:
 differences of standardized slopes.}
 \item{est}{Vector of
 differences of standardized slopes.}
+\item{fun}{Function used ("DiffBetaSandwich").}
 }
 }
 \description{
-Estimate Differences of Standardized Slopes
+Estimate Differences of Standardized Regression Coefficients
 and the Corresponding Sampling Covariance Matrix
 }
+\details{
+For every pair of regressors \eqn{j < l},
+the difference of the standardized regression slopes is
+\deqn{\Delta \beta^{\ast}_{jl} = \beta^{\ast}_{j} - \beta^{\ast}_{l}.}
+Collect the differences as \eqn{\boldsymbol{C} \boldsymbol{\beta}^{\ast}},
+where each row of \eqn{\boldsymbol{C}} has \eqn{1} in column \eqn{j},
+\eqn{-1} in column \eqn{l}, and zeros elsewhere.
+The sampling covariance matrix is
+\deqn{\widehat{\operatorname{var}} \left( \boldsymbol{C}
+\hat{\boldsymbol{\beta}}^{\ast} \right) = \boldsymbol{C}
+\widehat{\operatorname{var}} \left( \hat{\boldsymbol{\beta}}^{\ast} \right)
+\boldsymbol{C}^{\prime},}
+with \eqn{\widehat{\operatorname{var}} \left(
+\hat{\boldsymbol{\beta}}^{\ast} \right)} from \code{\link[=BetaHC]{BetaHC()}}, \code{\link[=BetaN]{BetaN()}}, or
+\code{\link[=BetaADF]{BetaADF()}},
+and the confidence intervals are
+\eqn{\Delta \hat{\beta}^{\ast}_{jl} \pm z_{1 - \alpha / 2}
+\widehat{\operatorname{se}} \left( \Delta \hat{\beta}^{\ast}_{jl} \right)}.
+}
 \examples{
-object <- lm(QUALITY ~ NARTIC + PCTGRT + PCTSUPP, data = nas1982)
-std <- BetaHC(object)
-diff <- DiffBetaSandwich(std)
-# Methods -------------------------------------------------------
-print(diff)
-summary(diff)
-coef(diff)
-vcov(diff)
-confint(diff, level = 0.95)
+# Data ---------------------------------------------------------------------
+data("nas1982", package = "betaSandwich")
+
+# Fit Model in lm ----------------------------------------------------------
+object <- stats::lm(
+  formula = QUALITY ~ NARTIC + PCTGRT + PCTSUPP,
+  data = nas1982
+)
+
+# BetaHC -------------------------------------------------------------------
+std <- BetaHC(object = object)
+
+# DiffBetaSandwich ---------------------------------------------------------
+diff <- DiffBetaSandwich(object = std)
+
+## Methods -----------------------------------------------------------------
+print(x = diff)
+summary(object = diff)
+coef(object = diff)
+vcov(object = diff)
+confint(object = diff, level = 0.95)
 
 }
 \seealso{
@@ -49,7 +82,12 @@ Other Beta Sandwich Functions:
 \code{\link[=BetaADF]{BetaADF()}},
 \code{\link[=BetaHC]{BetaHC()}},
 \code{\link[=BetaN]{BetaN()}},
-\code{\link[=RSqBetaSandwich]{RSqBetaSandwich()}}
+\code{\link[=DeltaRSqSandwich]{DeltaRSqSandwich()}},
+\code{\link[=FSqSandwich]{FSqSandwich()}},
+\code{\link[=PCorSandwich]{PCorSandwich()}},
+\code{\link[=RSqSandwich]{RSqSandwich()}},
+\code{\link[=SCorSandwich]{SCorSandwich()}},
+\code{\link[=SCorSqSandwich]{SCorSqSandwich()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
